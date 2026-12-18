@@ -17,6 +17,15 @@
 
 3. **`docker-compose.yml`** — Compose-конфигурация (совместимая с **Podman** и **Docker**) для быстрого развертывания веб-сервера Nginx с пробросом портов, проверкой работоспособности (`healthcheck`) и ограничением ресурсов.
 
+4. **`backup_dir.sh`** — Bash-скрипт резервного копирования указанной директории с автоматической ротацией (удалением архивов `.tar.gz` старше заданного количества дней).
+
+5. **`nginx.container`** — декларативный unit-файл **Podman Quadlet** для интеграции rootless-контейнера Nginx напрямую в `systemd` (автозапуск после перезагрузки сервера без фонового демона, с учетом меток SELinux `:Z`).
+
+6. **`nginx-proxy.conf`** — шаблон конфигурации Nginx в режиме Reverse Proxy (обратного прокси) перед локальным бэкендом с передачей реальных IP-адресов клиентов (`X-Real-IP`, `X-Forwarded-For`) и скрытием версии сервера (`server_tokens off`).
+
+7. **`nginx-custom.logrotate`** — пример конфигурации штатной утилиты `logrotate` для ежедневной ротации, сжатия и безопасного переоткрытия логов Nginx без перезапуска веб-сервера (`USR1`).
+
+
 **Быстрый старт**
 
 1. Клонирование и запуск диагностики:
@@ -38,3 +47,15 @@
 6. Запуск контейнера Nginx с использованием Docker:
 
     docker compose up -d
+
+6. Резервное копирование директории (на примере `/etc/nginx`):
+
+    sudo ./backup_dir.sh /etc/nginx /var/backups/custom
+
+7. Подключение контейнера через Podman Quadlet (`systemd`):
+
+       mkdir -p ~/.config/containers/systemd
+       cp nginx.container ~/.config/containers/systemd/
+       systemctl --user daemon-reload
+       systemctl --user start nginx.service
+
