@@ -1,0 +1,16 @@
+[Unit]
+Description=Nginx Web Server (Rootless Podman Quadlet)
+After=network-online.target
+
+[Container]
+Image=docker.io/library/nginx:alpine
+ContainerName=nginx-quadlet
+PublishPort=8080:80
+Volume=%h/html:/usr/share/nginx/html:ro,Z
+
+[Service]
+Restart=always
+TimeoutStartSec=90
+
+[Install]
+WantedBy=default.target
