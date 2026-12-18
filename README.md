@@ -20,7 +20,6 @@ Linux Admin Scripts & Infrastructure Examples
 
 1. Клонирование и запуск диагностики
 
-bash
 git clone https://github.com/edvejak/linux-admin-scripts.git
 cd linux-admin-scripts
 chmod +x health_check.sh
@@ -28,12 +27,10 @@ chmod +x health_check.sh
 
 2. Проверка очистки логов (безопасный режим)
 
-bash
 python3 log_cleaner.py /var/log --days 14 --dry-run
 
 3. Запуск контейнера Nginx (через Podman или Docker)
 
-bash
 # С использованием Podman (rootless):
 podman compose up -d
 
