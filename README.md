@@ -21,10 +21,10 @@
 
 1. Клонирование и запуск диагностики:
 
-    git clone https://github.com/edvejak/linux-admin-scripts.git
-    cd linux-admin-scripts
-    chmod +x health_check.sh
-    ./health_check.sh
+     git clone https://github.com/edvejak/linux-admin-scripts.git
+     cd linux-admin-scripts
+     chmod +x health_check.sh
+     ./health_check.sh
 
 2. Проверка очистки логов (безопасный режим):
 
