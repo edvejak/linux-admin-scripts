@@ -21,19 +21,19 @@
 
 1. Клонирование и запуск диагностики:
 
-     git clone https://github.com/edvejak/linux-admin-scripts.git
-     cd linux-admin-scripts
-     chmod +x health_check.sh
-     ./health_check.sh
+       git clone https://github.com/edvejak/linux-admin-scripts.git
+       cd linux-admin-scripts
+       chmod +x health_check.sh
+       ./health_check.sh
 
-2. Проверка очистки логов (безопасный режим):
+3. Проверка очистки логов (безопасный режим):
 
     python3 log_cleaner.py /var/log --days 14 --dry-run
 
-3. Запуск контейнера Nginx с использованием Podman (rootless):
+4. Запуск контейнера Nginx с использованием Podman (rootless):
 
     podman compose up -d
 
-4. Запуск контейнера Nginx с использованием Docker:
+5. Запуск контейнера Nginx с использованием Docker:
 
     docker compose up -d
