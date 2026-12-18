@@ -28,12 +28,13 @@
 
 3. Проверка очистки логов (безопасный режим):
 
-    python3 log_cleaner.py /var/log --days 14 --dry-run
+       python3
+       log_cleaner.py /var/log --days 14 --dry-run
 
-4. Запуск контейнера Nginx с использованием Podman (rootless):
+5. Запуск контейнера Nginx с использованием Podman (rootless):
 
     podman compose up -d
 
-5. Запуск контейнера Nginx с использованием Docker:
+6. Запуск контейнера Nginx с использованием Docker:
 
     docker compose up -d
