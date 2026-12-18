@@ -25,6 +25,11 @@
 
 7. **`nginx-custom.logrotate`** — пример конфигурации штатной утилиты `logrotate` для ежедневной ротации, сжатия и безопасного переоткрытия логов Nginx без перезапуска веб-сервера (`USR1`).
 
+8. **`ssl_and_http_check.py`** — Python-скрипт проверки HTTP-доступности веб-ресурсов, времени отклика и остатка срока действия SSL-сертификатов.
+
+9. **`ssh_audit.sh`** — Bash-скрипт аудита конфигурации безопасности SSH (`sshd_config`) и поиска IP-адресов с неудачными попытками входа.
+
+10. **`disk_troubleshoot.sh`** — Bash-скрипт глубокой диагностики дискового пространства: проверка `inodes`, поиск самых тяжелых директорий и удаленных файлов, удерживаемых процессами (`lsof +L1`).
 
 **Быстрый старт**
 
@@ -58,4 +63,15 @@
        cp nginx.container ~/.config/containers/systemd/
        systemctl --user daemon-reload
        systemctl --user start nginx.service
+
+8. Проверка доступности сайтов и SSL-сертификатов:
+
+    python3 ssl_and_http_check.py selectel.ru github.com
+
+9. Аудит безопасности SSH и поиск «пожирателей» диска:**
+
+       chmod +x ssh_audit.sh disk_troubleshoot.sh
+       sudo ./ssh_audit.sh
+       sudo ./disk_troubleshoot.sh /var
+
 
